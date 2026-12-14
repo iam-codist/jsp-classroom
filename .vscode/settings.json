@@ -1,0 +1,15 @@
+{
+  "java.project.sourcePaths": ["WEB-INF/src"],
+  "java.project.outputPath": "WEB-INF/classes",
+  "java.project.referencedLibraries": [
+    "/opt/homebrew/opt/tomcat/libexec/lib/servlet-api.jar"
+  ],
+  "terminal.integrated.env.osx": {
+    "JSP_CLASSROOM_SOURCE": "${config:java.project.sourcePaths.0}",
+    "CLASSPATH": "${config:java.project.referencedLibraries.0}:${config:java.project.sourcePaths.0}"
+  },
+  "terminal.integrated.env.windows": {
+    "JSP_CLASSROOM_SOURCE": "${config:java.project.sourcePaths.0}",
+    "CLASSPATH": "${config:java.project.referencedLibraries.0};${config:java.project.sourcePaths.0}"
+  }
+}

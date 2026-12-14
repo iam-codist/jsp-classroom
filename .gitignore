@@ -1,0 +1,4 @@
+.DS_Store
+/WEB-INF/classes/
+/WEB-INF/lib/*.jar
+.jsp-classroom.properties

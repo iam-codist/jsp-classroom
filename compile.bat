@@ -1,0 +1,1 @@
+javac -d WEB-INF\classes "%JSP_CLASSROOM_SOURCE%"\classroom\auth\*.java "%JSP_CLASSROOM_SOURCE%"\classroom\db\*.java "%JSP_CLASSROOM_SOURCE%"\classroom\student\*.java && echo http://localhost:8080/jsp-classroom/login
