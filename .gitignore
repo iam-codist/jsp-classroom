@@ -1,4 +1,11 @@
+# Finder metadata belongs to each Mac.
 .DS_Store
+
+# javac and the VS Code Java extension regenerate the compiled classes.
 /WEB-INF/classes/
+
+# Install the Connector/J JAR locally as described in the README.
 /WEB-INF/lib/*.jar
+
+# Keep real MySQL credentials in the private file. Track only the template.
 .jsp-classroom.properties

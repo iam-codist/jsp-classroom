@@ -1,2 +1,3 @@
+# Use Unix line endings for shell scripts and Windows line endings for batch files.
 *.sh text eol=lf
 *.bat text eol=crlf

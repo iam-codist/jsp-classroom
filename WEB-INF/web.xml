@@ -1,5 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
+<!-- Tomcat reads this descriptor at startup. The @WebServlet annotations define the routes. -->
 <web-app xmlns="https://jakarta.ee/xml/ns/jakartaee" version="6.1">
+    <!-- Opening the app root uses the login route as its welcome page. -->
     <welcome-file-list>
         <welcome-file>login</welcome-file>
     </welcome-file-list>

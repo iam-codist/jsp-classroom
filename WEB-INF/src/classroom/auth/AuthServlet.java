@@ -11,6 +11,10 @@ import java.io.IOException;
 import java.sql.SQLException;
 import java.util.regex.Pattern;
 
+/**
+ * Handles account forms and sign-in state. UserStore owns the database operations,
+ * and JSPs render the forms and messages.
+ */
 @WebServlet({"/register", "/login", "/logout"})
 public class AuthServlet extends HttpServlet {
     private static final Pattern USERNAME = Pattern.compile("[A-Za-z0-9_]{3,20}");
@@ -19,6 +23,7 @@ public class AuthServlet extends HttpServlet {
     @Override
     protected void doGet(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        // GET opens the login or registration form. The success message comes from the redirect flag.
         switch (request.getServletPath()) {
             case "/register" -> show(request, response, "register");
             case "/login" -> {
@@ -38,6 +43,7 @@ public class AuthServlet extends HttpServlet {
     @Override
     protected void doPost(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException {
+        // Set the encoding before getParameter reads the form body.
         request.setCharacterEncoding("UTF-8");
         try {
             switch (request.getServletPath()) {
@@ -50,6 +56,7 @@ public class AuthServlet extends HttpServlet {
                 }
             }
         } catch (SQLException error) {
+            // Keep diagnostic details in the server log and send a short message to the browser.
             log("Could not access classroom accounts", error);
             response.sendError(HttpServletResponse.SC_SERVICE_UNAVAILABLE, "Classroom database unavailable.");
         }
@@ -57,9 +64,11 @@ public class AuthServlet extends HttpServlet {
 
     private void register(HttpServletRequest request, HttpServletResponse response)
             throws ServletException, IOException, SQLException {
+        // Parameter names come from the name attributes in register.jsp.
         String username = request.getParameter("username");
         String password = request.getParameter("password");
 
+        // Validate the submitted values on the server before calling UserStore.
         if (username == null || !USERNAME.matcher(username).matches()) {
             request.setAttribute("message", "Use 3 to 20 letters, digits, or underscores for the username.");
             show(request, response, "register");
@@ -78,6 +87,7 @@ public class AuthServlet extends HttpServlet {
             return;
         }
 
+        // A redirect makes the next request a GET, so refreshing repeats the login page request.
         response.sendRedirect(request.getContextPath() + "/login?registered=1");
     }
 
@@ -86,12 +96,14 @@ public class AuthServlet extends HttpServlet {
         String username = request.getParameter("username");
         String password = request.getParameter("password");
 
+        // Use a single failure message for unknown usernames and incorrect passwords.
         if (username == null || password == null || !users.matches(username, password)) {
             request.setAttribute("message", "Invalid username or password.");
             show(request, response, "login");
             return;
         }
 
+        // Rotate the session ID when the browser gains a signed-in identity.
         HttpSession session = request.getSession();
         request.changeSessionId();
         session.setAttribute("username", username);
@@ -99,6 +111,7 @@ public class AuthServlet extends HttpServlet {
     }
 
     private void logout(HttpServletRequest request, HttpServletResponse response) throws IOException {
+        // Look up the browser's existing session and invalidate it when present.
         HttpSession session = request.getSession(false);
         if (session != null) {
             session.invalidate();
@@ -108,6 +121,7 @@ public class AuthServlet extends HttpServlet {
 
     private void show(HttpServletRequest request, HttpServletResponse response, String view)
             throws ServletException, IOException {
+        // A server-side forward passes the same request and its attributes to the JSP.
         request.getRequestDispatcher("/WEB-INF/views/" + view + ".jsp").forward(request, response);
     }
 }

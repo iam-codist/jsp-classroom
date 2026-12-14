@@ -1,4 +1,5 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" session="false" %>
+<%-- This view renders the account form and the feedback AuthServlet puts on the request. --%>
 <!doctype html>
 <html lang="en">
 <head>
@@ -11,6 +12,8 @@
     <h1>Register</h1>
     <p>${requestScope.message}</p>
 
+    <%-- The browser uses pattern and length attributes for immediate feedback.
+         AuthServlet validates the submitted username and password on the server. --%>
     <form method="post" action="${pageContext.request.contextPath}/register">
         <p><label>Username <input name="username" autocomplete="username"
                                   pattern="[A-Za-z0-9_]{3,20}" maxlength="20"
@@ -23,6 +26,7 @@
         <button type="submit">Create account</button>
     </form>
 
+    <%-- Use contextPath for links so this form works under the app's Tomcat context. --%>
     <p><a href="${pageContext.request.contextPath}/login">Log in</a></p>
 </main>
 </body>

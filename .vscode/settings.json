@@ -1,15 +1,22 @@
 {
+  // Open jsp-classroom as the workspace folder. The Java extension uses these
+  // paths to locate sources and put compiled classes where Tomcat loads them.
   "java.project.sourcePaths": ["WEB-INF/src"],
   "java.project.outputPath": "WEB-INF/classes",
   "java.project.referencedLibraries": [
-    "/opt/homebrew/opt/tomcat/libexec/lib/servlet-api.jar"
+    // Match this Servlet API path to your Tomcat installation.
+    "/opt/homebrew/opt/tomcat/libexec/lib/servlet-api.jar",
+    // The MySQL Connector/J JAR belongs here with any app-local libraries.
+    "WEB-INF/lib/*.jar"
   ],
+  // A new integrated terminal gets these variables. macOS uses colons between classpath entries.
   "terminal.integrated.env.osx": {
     "JSP_CLASSROOM_SOURCE": "${config:java.project.sourcePaths.0}",
-    "CLASSPATH": "${config:java.project.referencedLibraries.0}:${config:java.project.sourcePaths.0}"
+    "CLASSPATH": "${config:java.project.referencedLibraries.0}:WEB-INF/lib/*:${config:java.project.sourcePaths.0}"
   },
+  // Use a new VS Code Command Prompt. Windows uses semicolons between classpath entries.
   "terminal.integrated.env.windows": {
     "JSP_CLASSROOM_SOURCE": "${config:java.project.sourcePaths.0}",
-    "CLASSPATH": "${config:java.project.referencedLibraries.0};${config:java.project.sourcePaths.0}"
+    "CLASSPATH": "${config:java.project.referencedLibraries.0};WEB-INF/lib/*;${config:java.project.sourcePaths.0}"
   }
 }

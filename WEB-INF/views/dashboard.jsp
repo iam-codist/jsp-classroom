@@ -1,4 +1,6 @@
 <%@ page contentType="text/html; charset=UTF-8" pageEncoding="UTF-8" session="false" %>
+<%-- DashboardServlet checks the login session, loads the signed-in student's data,
+     and passes display values to this view as request attributes. --%>
 <!doctype html>
 <html lang="en">
 <head>
@@ -11,6 +13,8 @@
     <h1>Dashboard</h1>
     <p>Welcome, ${requestScope.username}.</p>
 
+    <%-- Use the presence of studentNumber to choose between the profile and the empty state.
+         The attendance value is already calculated and formatted by the servlet. --%>
     <% if (request.getAttribute("studentNumber") != null) { %>
     <h2>Student details</h2>
     <dl>
@@ -31,6 +35,7 @@
     <p>Student details haven’t been added for this account.</p>
     <% } %>
 
+    <%-- POST /logout asks AuthServlet to invalidate the current session. --%>
     <form method="post" action="${pageContext.request.contextPath}/logout">
         <button type="submit">Log out</button>
     </form>

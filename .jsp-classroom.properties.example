@@ -1,3 +1,7 @@
+# Copy this template to WEB-INF/.jsp-classroom.properties and edit the private copy.
+# The JDBC URL identifies the MySQL server, port and schema that seed.sql creates.
 url=jdbc:mysql://127.0.0.1:3306/jsp_classroom
+
+# These values authenticate Tomcat to MySQL. Students sign in through the browser.
 user=your_mysql_user
 password=your_mysql_password

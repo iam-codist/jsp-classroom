@@ -2,6 +2,8 @@
 
 Build a small web app where a student creates an account, logs in, sees a private dashboard, and logs out. Start with one URL that displays a page. Then add one behavior at a time.
 
+For a code walkthrough, start in [DashboardServlet.java](WEB-INF/src/classroom/student/DashboardServlet.java). Follow its call to [StudentStore.java](WEB-INF/src/classroom/student/StudentStore.java), then see how [dashboard.jsp](WEB-INF/views/dashboard.jsp) renders the result.
+
 ## 1. Set up Java and Tomcat
 
 Use **JDK 17 or newer**, **Apache Tomcat 11** and **MySQL 8.4 or newer**. Download the Tomcat 11 **Core** distribution for your operating system and extract it to a folder you can write to. Run `javac -version` and `mysql --version` to check your command-line setup. Use the same JDK to compile the app and run Tomcat. [Tomcat version compatibility](https://tomcat.apache.org/whichversion.html) · [MySQL Connector/J compatibility](https://dev.mysql.com/doc/connector-j/en/connector-j-versions.html)
@@ -34,19 +36,26 @@ sh ./seed.sh -u root -p
 
 In Windows Command Prompt, run `seed.bat -u root -p`. The seed creates the `jsp_classroom` database and its tables if they are missing. Repeated runs preserve existing rows and insert missing demo rows.
 
-Copy [the database configuration template](.jsp-classroom.properties.example) to `.jsp-classroom.properties` in the home directory of the user who runs Tomcat. This is usually `~/.jsp-classroom.properties` on macOS or Linux and `%USERPROFILE%\.jsp-classroom.properties` on Windows. Replace the username and password placeholders with your local MySQL credentials.
+Keep your private database settings in `WEB-INF/.jsp-classroom.properties` inside the project. For a new setup, copy [the template](.jsp-classroom.properties.example) there.
 
-```properties
-url=jdbc:mysql://127.0.0.1:3306/jsp_classroom
-user=your_mysql_user
-password=your_mysql_password
+```sh
+cp -i .jsp-classroom.properties.example WEB-INF/.jsp-classroom.properties
+chmod 600 WEB-INF/.jsp-classroom.properties
 ```
+
+In Windows Command Prompt:
+
+```bat
+copy /-Y .jsp-classroom.properties.example "WEB-INF\.jsp-classroom.properties"
+```
+
+Edit `user` and `password` in your private copy. Use `password=` if your local MySQL account has an empty password. Update `url` if your MySQL host, port or database name differs from the template.
 
 The application account needs `SELECT` and `INSERT` on `classroom_users` and `SELECT` on `classroom_students` and `classroom_attendance`. For the classroom demo, sign in as `ananya_rao` or `arjun_nair` with `Classroom123!`. Ananya attended 4 of 5 classes (80.0%) and Arjun attended 5 of 6 (83.3%).
 
 ### Compile and run after each checkpoint
 
-Run the commands **from the project folder** after seeding the database and setting up `.jsp-classroom.properties`.
+Run the commands **from the project folder** after seeding the database and setting up `WEB-INF/.jsp-classroom.properties`.
 
 **macOS or Linux**
 
@@ -200,5 +209,6 @@ Close the lesson with this question. **Why would setting the username with `requ
 | The script cannot find `servlet-api.jar` | Run from `jsp-classroom` inside Tomcat's `webapps`. If you use VS Code, check the JAR path in `.vscode/settings.json` and open a new terminal. |
 | The script cannot find `javac` | Add the JDK 17 or newer `bin` folder to your `PATH`, then run `javac -version`. |
 | `jakarta.servlet` imports fail in the editor | Add Tomcat 11 as the project runtime or add `lib/servlet-api.jar` to the editor's compile classpath. |
-| Login or dashboard shows “Classroom database unavailable” | Check that MySQL is running, the seed script succeeded and Tomcat's user can read `.jsp-classroom.properties`. |
+| The compiler cannot find `com.mysql.cj.jdbc.Driver` | Put the Connector/J JAR in `WEB-INF/lib` and open a new VS Code terminal. |
+| Login or dashboard shows “Classroom database unavailable” | Check that MySQL is running and the seed script succeeded. Check the Tomcat log for a missing configuration file or placeholders in `WEB-INF/.jsp-classroom.properties`. |
 | Login reports success but the dashboard redirects back | Inspect the login response for `JSESSIONID` and the dashboard request for the same cookie. Use the same hostname on both requests. |
